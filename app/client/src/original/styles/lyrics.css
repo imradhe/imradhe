@@ -130,3 +130,5 @@ body.lyrics-page { min-height: 100vh; }
 .lyrics-page .listen .platform-button img { height: 18px !important; width: 18px; }
 @media (max-width: 575.98px) { .lyrics-page main { padding-left: 0 !important; padding-right: 0 !important; } }
 @media (max-width: 359.98px) { .lyrics-page .cover-container { padding: 12px !important; } }
+
+.lyrics-page .spotify-player { width: 100%; border: 0; background: #121212; }
