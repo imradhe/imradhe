@@ -1,6 +1,6 @@
 # Original UI comparison
 
-The PHP baseline on `main` and the React version were run simultaneously against separate disposable databases. Browser comparisons used the same viewport and the original stylesheets, fonts and media. No production data was changed.
+The PHP baseline (now preserved on `legacy-php`) and the React version were run simultaneously against separate disposable databases. Browser comparisons used the same viewport and the original stylesheets, fonts and media. No production data was changed.
 
 The following element bounds matched exactly between the rendered pages:
 

@@ -12,6 +12,7 @@ import { Story, Scene, Post, User, Log, Flag, Entry, Page, Profile, Document, ge
 import { schemas, validateEntry, validateProfile, cleanPageText, pageKeys, pageText, publicPortfolio, defaultContact } from './portfolio.js';
 import { hashPassword, verifyPassword, startSession, requireUser, requireAdmin, requireCsrf, publicUser, endSession } from './auth.js';
 import { cleanHtml, postJson, legacyRoutes, staticPages, validSlug } from './content.js';
+import { latestPingArticles, pingAuthorUrl } from './ping.js';
 
 const pick = (body, fields) => Object.fromEntries(fields.filter(k => body[k] !== undefined).map(k => [k, body[k]]));
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,7 +21,7 @@ const safeUrl = value => typeof value === 'string' && (!value || /^\/(?!\/)/.tes
 const roleNames = ['annotator', 'reviewer', 'superchecker'];
 const published = { draft: false };
 
-export function createApp({ settings = config, dbRequired = true } = {}) {
+export function createApp({ settings = config, dbRequired = true, getExternalArticles = latestPingArticles } = {}) {
   const app = express();
   app.disable('x-powered-by');
   if (settings.trustProxy) app.set('trust proxy', settings.trustProxy);
@@ -51,6 +52,14 @@ export function createApp({ settings = config, dbRequired = true } = {}) {
     next();
   });
   app.get('/api/portfolio', async (_req, res) => res.json(await publicPortfolio(databaseReady)));
+  // External writing stays visible even when MongoDB is temporarily unavailable.
+  app.get('/api/home/articles', async (_req, res) => {
+    const [article, externalArticles] = await Promise.all([
+      databaseReady() ? (async () => await Post.findOne({ ...published, highlight: true }).sort({ date: -1 }).lean() || await Post.findOne(published).sort({ date: -1, slug: 1 }).lean())() : null,
+      getExternalArticles()
+    ]);
+    res.json({ article: article ? postJson(article, false) : null, externalArticles, externalUrl: pingAuthorUrl });
+  });
   app.get('/api/routes', (_req, res) => res.json(envelope(legacyRoutes)));
   app.get('/api/chats', async (_req, res) => res.json(JSON.parse(await readFile(path.join(settings.publicDir, 'assets/data/chat.json'), 'utf8'))));
   app.get('/api/genres', (_req, res) => res.json(genres));
@@ -267,12 +276,6 @@ export function createApp({ settings = config, dbRequired = true } = {}) {
       res.json(envelope(await Flag.find({ [role]: req.params.email }).limit(1000).lean()));
     });
   }
-  // Latest article for the home page: the post the owner highlighted, or else the newest published post.
-  app.get('/api/home/articles', async (_req, res) => {
-    if (!databaseReady()) return res.json({ article: null });
-    const article = await Post.findOne({ ...published, highlight: true }).sort({ date: -1 }).lean() || await Post.findOne(published).sort({ date: -1, slug: 1 }).lean();
-    res.json({ article: article ? postJson(article, false) : null });
-  });
   app.use('/api', (_req, res) => res.status(404).json({ message: 'API route not found.' }));
   app.get(['/aibro', '/adcast'], (req, res) => { const name = req.path.slice(1); res.redirect(302, `https://${name}.imradhe.com/${name}`); });
   app.use((req, res, next) => {

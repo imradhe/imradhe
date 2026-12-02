@@ -1,0 +1,115 @@
+{
+  "artist": {
+    "name": "Being Human",
+    "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda",
+    "url": "https://open.spotify.com/artist/4FrzieOimCDXqM5I1ipZda?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
+    "cover": "https://i.scdn.co/image/ab676161000051741aa9089d55e2a257240c802b"
+  },
+  "platformsUrl": "https://li.sten.to/BeingHuman",
+  "songs": [
+    {
+      "name": "Boom!!!",
+      "uri": "spotify:track:3RNwQLjycysuDCtRTXGItM",
+      "url": "https://open.spotify.com/track/3RNwQLjycysuDCtRTXGItM?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
+      "creators": [
+        {
+          "name": "Being Human",
+          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
+        }
+      ],
+      "cover": "https://i.scdn.co/image/ab67616d00001e02b7a069ddafe612a088e3bb11"
+    },
+    {
+      "name": "Let's Party",
+      "uri": "spotify:track:3Ol0wbA5bNXLiuDuk69Xfp",
+      "url": "https://open.spotify.com/track/3Ol0wbA5bNXLiuDuk69Xfp?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
+      "creators": [
+        {
+          "name": "Being Human",
+          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
+        }
+      ],
+      "cover": "https://i.scdn.co/image/ab67616d00001e020e906432c9eb0b845fb20cee"
+    },
+    {
+      "name": "Emai Poyave",
+      "uri": "spotify:track:4ST3zEf5atrTS9Ra8fAVx0",
+      "url": "https://open.spotify.com/track/4ST3zEf5atrTS9Ra8fAVx0?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
+      "creators": [
+        {
+          "name": "Being Human",
+          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
+        },
+        {
+          "name": "Krishna Chaitanya",
+          "uri": "spotify:artist:5Q2FWPac9MlP469aMiqk8w"
+        }
+      ],
+      "cover": "https://i.scdn.co/image/ab67616d00001e02798cbb294a7015392d2bdf2d"
+    },
+    {
+      "name": "Imagine - English version",
+      "uri": "spotify:track:7AsPa5jtcIoLEYzlO8dmY5",
+      "url": "https://open.spotify.com/track/7AsPa5jtcIoLEYzlO8dmY5?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
+      "creators": [
+        {
+          "name": "Being Human",
+          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
+        }
+      ],
+      "cover": "https://i.scdn.co/image/ab67616d00001e02504b52b8647a9eb0432d102a"
+    },
+    {
+      "name": "Neekai Vechane",
+      "uri": "spotify:track:3b73MZynelQgox5WPYEhle",
+      "url": "https://open.spotify.com/track/3b73MZynelQgox5WPYEhle?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
+      "creators": [
+        {
+          "name": "Being Human",
+          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
+        }
+      ],
+      "cover": "https://i.scdn.co/image/ab67616d00001e021022f953f8ab9282e67d5206"
+    },
+    {
+      "name": "Manade Kada Sneham",
+      "uri": "spotify:track:0BF1OVusAuGKXUximSsTq8",
+      "url": "https://open.spotify.com/track/0BF1OVusAuGKXUximSsTq8?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
+      "creators": [
+        {
+          "name": "Being Human",
+          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
+        }
+      ],
+      "cover": "https://i.scdn.co/image/ab67616d00001e024e0db16a8a5d9cd4d7757c49"
+    },
+    {
+      "name": "Only for You",
+      "uri": "spotify:track:2XRwyzX57CDYKrFsBM2wpa",
+      "url": "https://open.spotify.com/track/2XRwyzX57CDYKrFsBM2wpa?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
+      "creators": [
+        {
+          "name": "Being Human",
+          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
+        }
+      ],
+      "cover": "https://i.scdn.co/image/ab67616d00001e023d7b4b147946b475c96c036e"
+    },
+    {
+      "name": "Zara Zara EDM - Remastered",
+      "uri": "spotify:track:6uOcl65nfKZF32lsT6qhnD",
+      "url": "https://open.spotify.com/track/6uOcl65nfKZF32lsT6qhnD?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
+      "creators": [
+        {
+          "name": "Being Human",
+          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
+        },
+        {
+          "name": "Krishna Chaitanya",
+          "uri": "spotify:artist:5Q2FWPac9MlP469aMiqk8w"
+        }
+      ],
+      "cover": "https://i.scdn.co/image/ab67616d00001e024b6b57f5fefcb9bd81072270"
+    }
+  ]
+}

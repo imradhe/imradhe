@@ -13,12 +13,13 @@ import { User, Story, Scene, Post, Flag, Session, Document } from '../models.js'
 import { seedContent } from '../scripts/seed.js';
 
 let mongo, app, admin, adminCsrf, member, memberCsrf, dist;
+const externalArticles = [{ title: 'Radhe at Ping!', url: 'https://pingiiit.org/2026/10/article/', date: '2026-10-13T00:00:00Z', source: 'Ping!' }];
 before(async () => {
   mongo = await MongoMemoryServer.create({ binary: { downloadDir: '/tmp/imradhe-mongodb-binaries' } });
   await connectDatabase(mongo.getUri());
   dist = await mkdtemp(path.join(tmpdir(), 'imradhe-client-test-'));
   await writeFile(path.join(dist, 'index.html'), '<html><head><title>Original</title><meta name="description" content="original"/></head><body><div id="root"></div></body></html>');
-  app = createApp({ settings: { ...config, distDir: dist, production: false, appUrl: 'http://localhost:8080' } });
+  app = createApp({ settings: { ...config, distDir: dist, production: false, appUrl: 'http://localhost:8080' }, getExternalArticles: async () => externalArticles });
   await seedContent();
   admin = request.agent(app);
   let response = await admin.post('/api/auth/register').send({ name: 'Site owner', email: 'owner@example.com', password: 'a long and private password', role: 'admin' }).expect(201);
@@ -167,6 +168,7 @@ test('CV and resume PDFs upload, download and remove; home article is the highli
   ];
   for (const post of posts) await admin.post('/api/admin/posts').set('x-csrf-token', adminCsrf).send(post).expect(201);
   let home = (await request(app).get('/api/home/articles').expect(200)).body.article;
+  assert.deepEqual((await request(app).get('/api/home/articles')).body.externalArticles, externalArticles);
   assert.equal(home.slug, 'newer-post', 'with nothing highlighted, the newest published post is shown');
   await admin.put('/api/admin/posts/older-post').set('x-csrf-token', adminCsrf).send({ highlight: 'on' }).expect(200);
   home = (await request(app).get('/api/home/articles').expect(200)).body.article;
@@ -219,6 +221,9 @@ test('portfolio and liveness survive a database outage while data routes report 
   await mongoose.disconnect();
   await request(app).get('/health').expect(200);
   await request(app).get('/api/portfolio').expect(200);
+  const home = (await request(app).get('/api/home/articles').expect(200)).body;
+  assert.equal(home.article, null);
+  assert.deepEqual(home.externalArticles, externalArticles);
   await request(app).get('/api/stories').expect(503);
   await request(app).get('/api/health').expect(503);
 });

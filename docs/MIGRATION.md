@@ -1,10 +1,10 @@
 # MERN migration with the original UI
 
-`main` preserves the PHP baseline. `mern-rewrite` uses MongoDB, Express, React, and Node while retaining the original pages’ HTML structure, copy, assets, styles, and controls.
+`main` is the MERN application, promoted from `mern-rewrite`. `legacy-php` preserves the PHP baseline. MongoDB, Express, React, and Node retain the original pages’ HTML structure, copy, assets, styles, and controls.
 
 ## UI contract
 
-The original UI is the reference. Do not add a shared navigation bar, footer, theme switcher, cards, explanatory copy, or new controls. Each page owns the same layout it had in PHP.
+The original UI is the reference. Each page owns the same layout it had in PHP. Owner-requested additions (including landing-page articles and music) use the existing typography and Bootstrap styles; they do not change the surrounding layout or theme.
 
 `app/client/src/original/` contains the baseline HTML fragments and page-specific inline styles. `OriginalMarkup` converts that markup into React elements. Data, form submissions, modals and interactive controls are connected through React without changing their visible structure. PHP is not used at runtime.
 
@@ -58,6 +58,6 @@ ASR credentials are configured server-side with `ASR_URL`/`ASR_TOKEN`. The origi
 
 ## Verification
 
-Compare the rendered React pages with the `main` PHP baseline at the same viewport, including fonts, element bounds, spacing, responsive behavior, modals and form controls. `npm run check` also builds the client, tests the Express API against disposable MongoDB, and verifies retained form/streak/subtitle behavior.
+Compare the rendered React pages with the `legacy-php` baseline at the same viewport, including fonts, element bounds, spacing, responsive behavior, modals and form controls. `npm run check` also builds the client, tests the Express API against disposable MongoDB, and verifies retained form/streak/subtitle behavior.
 
 The historical PHP deployment notes are under `docs/legacy/`. Current run, seed and deployment instructions are in `app/README.md`.

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { marked } from 'marked';
 import { useResource } from '../hooks';
 import OriginalMarkup, { escapeHtml } from '../original/OriginalMarkup';
@@ -7,6 +7,7 @@ import useOriginalPage, { loadScript } from '../original/useOriginalPage';
 import template from '../original/portfolio.html?raw';
 import { pageToHtml } from '../original/pageText';
 import css from '../original/styles/portfolio.css?raw';
+import { LatestArticles, Music } from './LandingSections';
 const iconMap = { Website: 'bi-globe', GitHub: 'bi-github', Docs: 'bi-journal-text', Demo: 'bi-play-circle', Video: 'bi-youtube', 'Play Store': 'bi-google-play', 'App Store': 'bi-apple', Colab: 'bi-cpu', 'Google Colab': 'bi-cpu', 'Research Paper': 'bi-file-earmark-text', Paper: 'bi-file-earmark-text', Publication: 'bi-file-earmark-text', Slides: 'bi-sliders', ArXiv: 'bi-file-earmark-pdf', HuggingFace: 'bi-emoji-smile', Kaggle: 'bi-bar-chart', 'Semantic Scholar': 'bi-mortarboard', Spotify: 'bi-spotify' };
 const capitalize = str => str ? str[0].toUpperCase() + str.slice(1).toLowerCase() : str;
 function Projects({ projects }) {
@@ -25,11 +26,6 @@ function Timeline({ section, data }) {
 }
 function Downloads({ documents }) {
   return <div className="text-center mt-3 mb-4 d-flex flex-wrap justify-content-center gap-2"><a target="_blank" rel="noopener" href="/files/resume.pdf" className="btn btn-dark"><i className="bi bi-download"/> Download Resume</a>{documents?.cv && <a target="_blank" rel="noopener" href="/files/cv.pdf" className="btn btn-outline-dark"><i className="bi bi-download"/> Download CV</a>}</div>;
-}
-function LatestArticle({ article }) {
-  if (!article) return null;
-  const date = article.date ? new Date(article.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-  return <section className="mt-5 mb-4"><h5 className="fw-bold mb-3">Latest Articles from Radhe</h5><Link to={`/blog/${article.slug}`} className="text-decoration-none text-dark d-block card border-0 shadow-sm p-3"><div className="fw-bold fs-5">{article.title}</div>{date && <div className="small text-muted">{date}</div>}{article.description && <p className="mb-0 mt-2">{article.description}</p>}</Link><div className="mt-2"><Link to="/blog" className="text-decoration-none small">All articles →</Link></div></section>;
 }
 function Contact({ contact }) {
   if (!contact || !(contact.academicEmail || contact.personalEmail || contact.phone)) return null;
@@ -74,7 +70,7 @@ export default function Portfolio() {
   }
   const pageKey = ['skills', 'interests'].includes(section) ? section : 'about';
   let content = <OriginalMarkup html={pageToHtml(pageKey, resource.data?.pages?.[pageKey] || '')} replace={aboutReplace}/>;
-  if (section === 'about') content = <>{content}<Downloads documents={resource.data?.documents}/><LatestArticle article={latest.data?.article}/><Contact contact={resource.data?.contact}/></>;
+  if (section === 'about') content = <>{content}<Downloads documents={resource.data?.documents}/><LatestArticles {...latest.data}/><Music/><Contact contact={resource.data?.contact}/></>;
   if (section === 'publications') content = resource.data ? <Publications publications={resource.data.publications || []} scholar={resource.data.links?.scholar}/> : null;
   if (['education', 'experience', 'projects'].includes(section)) content = resource.data ? section === 'projects' ? <Projects projects={resource.data.projects}/> : <Timeline section={section} data={resource.data[section]}/> : resource.error ? <p className="text-danger" role="alert">{resource.error.message}</p> : null;
   return <OriginalMarkup html={template} replace={(node, render) => {

@@ -2,7 +2,7 @@
 
 MERN rewrite of the personal website: **MongoDB, Express, React, Node.js**.
 
-The runnable application is in [`app/`](app/README.md). The original PHP application is preserved on Git branch `main`; the migration is on `mern-rewrite`.
+The runnable application is in [`app/`](app/README.md) on the default branch `main`. The original PHP application is preserved on `legacy-php`; `mern-rewrite` also retains the migration history.
 
 ```sh
 cd app

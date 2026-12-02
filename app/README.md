@@ -2,7 +2,9 @@
 
 A React application backed by an Express API and MongoDB. Node serves the production client, public files, and AR media on port 8080. PHP, Apache, and MySQL are no longer runtime dependencies.
 
-The original UI, portfolio content, photographs, resume, project images, chat archive, audio and 3D models are retained. The React pages use the original markup and stylesheet versions; no shared site navigation, footer, redesign or extra controls are added. The original application is preserved on branch `main`; this implementation is on `mern-rewrite`.
+The original UI, portfolio content, photographs, resume, project images, chat archive, audio and 3D models are retained. The React pages use the original markup and stylesheet versions. The MERN application is on the default branch `main`; the original PHP application is preserved on `legacy-php`.
+
+The landing page also shows the owner's highlighted local post (or newest published post), up to three latest published articles by Radhe from Ping! IIIT Hyderabad, and a singer/songwriter section for Being Human. Ping! is read server-side from its public WordPress author feed, cached for 30 minutes, and backed by a verified article snapshot during outages. Ping! articles and music remain available without MongoDB. Songs and platform links are recorded in `data/music.json`; the verified Spotify discography supplies the titles, credits, artwork and release links.
 
 ## Run with Docker
 
