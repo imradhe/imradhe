@@ -10,6 +10,8 @@ The music section contains only Imagine (Telugu), Imagine (English), Manade Kada
 
 Each song has a `/lyrics/{slug}` page and plain-text source in `content/lyrics/`. The three existing lyric pages were restored from the original `master` branch's `Lyrics/` HTML, retaining the words, line breaks, original dark cover-page styling and writing credits (including Jon Becker for Imagine in English). Neekai Vechane uses its artist-verified Musixmatch lyric source. Exact source URLs are recorded with each song. Original mixed-case lyric URLs redirect to their canonical paths. Music, lyrics, and Ping! previews remain available without MongoDB.
 
+The landing-page music widget uses one standard Spotify embed with a four-song selector. Selecting a song replaces the previous embed and stops its audio; playback starts using Spotify's own control. Each song has a prominent Lyrics button and icon-labelled platform buttons. Only Spotify's frame origin is added to the frame policy.
+
 ## Run with Docker
 
 From this directory:

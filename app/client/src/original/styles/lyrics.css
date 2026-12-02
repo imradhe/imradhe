@@ -123,3 +123,10 @@ body.lyrics-page { min-height: 100vh; }
 .platform-links a { display: inline-block; margin: .25rem .5rem; }
 
 .platform-links.text-dark a { color: #212529; }
+.lyrics-page .platform-button { color: white; border-color: rgba(255,255,255,.6); }
+.lyrics-page .platform-links.text-dark .platform-button { color: #212529; border-color: #212529; }
+.lyrics-page .platform-button:hover { color: #212529; background: white; }
+.lyrics-page .platform-links.text-dark .platform-button:hover { color: white; background: #212529; }
+.lyrics-page .listen .platform-button img { height: 18px !important; width: 18px; }
+@media (max-width: 575.98px) { .lyrics-page main { padding-left: 0 !important; padding-right: 0 !important; } }
+@media (max-width: 359.98px) { .lyrics-page .cover-container { padding: 12px !important; } }

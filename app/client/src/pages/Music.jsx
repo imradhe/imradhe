@@ -4,9 +4,10 @@ import useOriginalPage from '../original/useOriginalPage';
 import NotFound from './NotFound';
 import music from '../../../data/music.json';
 import css from '../original/styles/lyrics.css?raw';
+import PlatformIcon from '../components/PlatformIcon';
 
 export function PlatformLinks({ links, label, className = '' }) {
-  return <div className={`d-flex flex-wrap gap-2 ${className}`} aria-label={label}>{Object.entries(links).map(([name, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="small text-decoration-none" aria-label={`${label}: ${name}`}>{name}</a>)}</div>;
+  return <div className={`d-flex flex-wrap gap-2 ${className}`} aria-label={label}>{Object.entries(links).map(([name, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="platform-button btn btn-sm btn-outline-dark d-inline-flex align-items-center gap-2" aria-label={`${label}: ${name}`}><PlatformIcon name={name}/><span>{name}</span></a>)}</div>;
 }
 
 export default function Lyrics() {

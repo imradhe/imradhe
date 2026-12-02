@@ -39,3 +39,12 @@ blockquote * {
 body {
   font-synthesis: weight;
 }
+
+.spotify-player { display: block; border: 0; border-radius: 12px; width: 100%; }
+.music-song .platform-button { font-size: .75rem; }
+@media (max-width: 575.98px) {
+  .music-section { margin-left: -48px; margin-right: -48px; }
+}
+@media (max-width: 359.98px) {
+  .music-playlist { padding: 0 !important; }
+}

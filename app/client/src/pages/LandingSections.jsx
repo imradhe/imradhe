@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import music from '../../../data/music.json';
 import { PlatformLinks } from './Music';
+import SpotifyPlayer from '../components/SpotifyPlayer';
 
 function ArticleDetails({ article, source }) {
   const date = article.date ? new Date(article.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
@@ -19,10 +21,23 @@ export function LatestArticles({ article, externalArticles = [], externalUrl }) 
 }
 
 export function Music() {
-  return <section className="mt-5 mb-4" aria-labelledby="music-title">
+  const [selected, setSelected] = useState(music.songs[0]);
+  return <section className="music-section mt-5 mb-4" aria-labelledby="music-title">
     <h5 id="music-title" className="fw-bold mb-3">Singer / Songwriter</h5>
     <p>I also make music as <a href={music.artist.url} target="_blank" rel="noopener noreferrer" className="text-dark fw-bold">{music.artist.name}</a>, singing, writing and producing originals and covers.</p>
     <PlatformLinks links={music.artist.links} label="Being Human" className="mb-3"/>
-    <div className="row g-3">{music.songs.map(song => <div key={song.slug} className="col-12 col-sm-6"><div className="card border-0 shadow-sm p-3 h-100"><div className="d-flex align-items-center gap-3 mb-3"><a href={song.url} target="_blank" rel="noopener noreferrer" aria-label={`Listen to ${song.name}`}><img src={song.cover} alt="" width="48" height="48" className="rounded flex-shrink-0" loading="lazy"/></a><div><span className="fw-bold d-block">{song.name}</span><Link to={`/lyrics/${song.slug}`} className="small text-decoration-none" aria-label={`${song.name} lyrics`}>Lyrics</Link></div></div><PlatformLinks links={song.links} label={song.name}/></div></div>)}</div>
+    <div className="music-playlist card border-0 shadow-sm p-3">
+      <SpotifyPlayer song={selected}/>
+      <p className="small text-muted mt-3 mb-0">Choose a song below, then press play in the Spotify player.</p>
+      <div className="mt-2" aria-label="Songs">{music.songs.map((song, index) => <div key={song.slug} className={`music-song py-3 ${index < music.songs.length - 1 ? 'border-bottom' : ''}`}>
+        <div className="d-flex align-items-center gap-2 mb-2">
+          <button type="button" className={`btn d-flex align-items-center gap-2 p-1 flex-grow-1 text-start ${selected.slug === song.slug ? 'bg-light' : ''}`} style={{ minWidth: 0 }} aria-label={`Select ${song.name}`} aria-pressed={selected.slug === song.slug} onClick={() => setSelected(song)}>
+            <img src={song.cover} alt="" width="40" height="40" className="rounded flex-shrink-0" loading="lazy"/><span className="fw-bold flex-grow-1">{song.name}</span><i className="bi bi-play-circle flex-shrink-0" aria-hidden="true"/>
+          </button>
+          <Link to={`/lyrics/${song.slug}`} className="btn btn-sm btn-dark d-inline-flex align-items-center gap-1 flex-shrink-0" aria-label={`${song.name} lyrics`}><i className="bi bi-file-text" aria-hidden="true"/>Lyrics</Link>
+        </div>
+        <PlatformLinks links={song.links} label={song.name}/>
+      </div>)}</div>
+    </div>
   </section>;
 }

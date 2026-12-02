@@ -31,7 +31,7 @@ export function createApp({ settings = config, dbRequired = true, getExternalArt
       defaultSrc: ["'self'"], scriptSrc: ["'self'", 'https://smruthi.in', 'https://cdn.ckeditor.com', 'https://stackpath.bootstrapcdn.com', 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com', 'https://cdn.datatables.net', 'https://unpkg.com', 'https://aframe.io', 'https://raw.githack.com', "'wasm-unsafe-eval'"],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://stackpath.bootstrapcdn.com', 'https://cdn.jsdelivr.net', 'https://cdnjs.cloudflare.com', 'https://cdn.datatables.net', 'https://unpkg.com'], fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com', 'https://cdn.jsdelivr.net'], imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
       mediaSrc: ["'self'", 'blob:', 'https:'], connectSrc: ["'self'", 'blob:', 'https://cdn.aframe.io', 'https://docs.google.com'],
-      workerSrc: ["'self'", 'blob:'], frameSrc: ["'self'"], objectSrc: ["'none'"],
+      workerSrc: ["'self'", 'blob:'], frameSrc: ["'self'", 'https://open.spotify.com'], objectSrc: ["'none'"],
       upgradeInsecureRequests: settings.production ? [] : null
     } }, crossOriginEmbedderPolicy: false
   }));
