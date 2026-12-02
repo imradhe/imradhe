@@ -1,16 +1,40 @@
-# imradhe.com
+<div align="center">
+  <h1 align="center"> I am </h1>
+  
+  <p align="center">
+      <img src="http://readme-typing-svg.demolab.com/?lines=PhD%20Scholar; Product%20Developer; Language%20Expert; Radhe%20Shyam%20Salopanthula &font=Fira%20Code&center=true&width=380&height=50&duration=4000&pause=1000" alt="Example Usage - README Typing SVG">
 
-MERN rewrite of the personal website: **MongoDB, Express, React, Node.js**.
+  </p>
+  
+[<img src = "https://img.shields.io/badge/imradhe.com-%230A0A0A.svg?&style=for-the-badge&logo=globe&logoColor=white">](https://imradhe.com/) 
+[<img src = "https://img.shields.io/badge/instagram-%23E4405F.svg?&style=for-the-badge&logo=instagram&logoColor=white">](https://www.instagram.com/imraadhe/) 
+[<img src="https://img.shields.io/badge/twitter-%231DA1F2.svg?&style=for-the-badge&logo=twitter&logoColor=white" />](https://twitter.com/imraadhe) 
+[<img src="https://img.shields.io/badge/linkedin-%230077B5.svg?&style=for-the-badge&logo=linkedin&logoColor=white" />](https://www.linkedin.com/in/imradhe/) 
+[<img src="https://img.shields.io/badge/DEV.TO-%230A0A0A.svg?&style=for-the-badge&logo=dev-dot-to&logoColor=white" />](https://dev.to/imradhe)  
 
-The runnable application is in [`app/`](app/README.md) on the default branch `main`. The original PHP application is preserved on `legacy-php`; `mern-rewrite` also retains the migration history.
+[![counter](https://komarev.com/ghpvc/?username=imradhe&style=flat-square)](https://imradhe.com)
 
-```sh
-cd app
-npm ci
-docker compose up --build -d
-docker compose exec web npm run seed
-```
+GitHub Stats | Streak Stats
+:-------------------------:|:-------------------------:
+[![Radhe Shyam's GitHub Stats](https://github-readme-stats.vercel.app/api?username=imradhe&theme=prussian&count_private=true&show_icons=true&hide_title=true&hide_border=true)](https://github.com/imradhe/) | [![Radhe Shyam's GitHub Streak](https://streak-stats.demolab.com/?user=imradhe&theme=prussian&hide_border=true&mode=weekly)](https://imradhe.com)
 
-Open **http://localhost:8080**. See the [application guide](app/README.md) for development without Docker, administrator setup, tests, and production configuration. The [migration notes](docs/MIGRATION.md) record route coverage and behavior changes.
 
-The original hosting backup, zip archive, and root-level SQL dumps remain untouched and untracked. Historical PHP deployment notes are in `docs/legacy/`; they do not describe the MERN deployment.
+
+
+
+
+</div>
+
+## Namaste! 🙏🏻
+
+> Enthusiastic Researcher and Product Developer working at the intersection of AI, Speech, and Language Technology. Currently pursuing PhD in Computational Linguistics at IIIT Hyderabad, exploring foundational and applied aspects of Indic Speech & Language Technologies.
+>
+>Skilled in building scalable tech products, initiating research problems, and applying creative solutions across diverse domains which are at the “intersection of what I want to, need to and can”.
+
+### Talking about Personal Stuffs:
+
+- 👨‍💻 Portfolio  [imradhe.com](https://imradhe.com)
+
+- 📝 [Resume](https://imradhe.com/assets/docs/ImRadheResume.pdf)
+
+- 💬 Ask me about anything [here](https://instagram.com/imraadhe)! I am happy to help.
