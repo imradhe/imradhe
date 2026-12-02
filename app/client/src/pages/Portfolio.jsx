@@ -29,16 +29,17 @@ function Downloads({ documents }) {
 }
 function Contact({ contact }) {
   if (!contact || !(contact.academicEmail || contact.personalEmail || contact.phone)) return null;
-  return <div className="text-center mt-4 mb-5 pb-5"><h5 className="fw-bold mb-3">Contact</h5>{contact.academicEmail && <div className="mb-1"><i className="bi bi-envelope me-2"/><a href={`mailto:${contact.academicEmail}`}>{contact.academicEmail}</a> <span className="text-muted small">(academic)</span></div>}{contact.personalEmail && <div className="mb-1"><i className="bi bi-envelope-at me-2"/><a href={`mailto:${contact.personalEmail}`}>{contact.personalEmail}</a> <span className="text-muted small">(professional)</span></div>}{contact.phone && <div><i className="bi bi-telephone me-2"/><a href={`tel:${contact.phone.replace(/[^+0-9]/g, '')}`}>{contact.phone}</a></div>}</div>;
+  return <div id="contact" className="text-center mt-4 mb-5 pb-5"><h5 className="fw-bold mb-3">Contact</h5>{contact.academicEmail && <div className="mb-1"><i className="bi bi-envelope me-2"/><a href={`mailto:${contact.academicEmail}`}>{contact.academicEmail}</a> <span className="text-muted small">(academic)</span></div>}{contact.personalEmail && <div className="mb-1"><i className="bi bi-envelope-at me-2"/><a href={`mailto:${contact.personalEmail}`}>{contact.personalEmail}</a> <span className="text-muted small">(professional)</span></div>}{contact.phone && <div><i className="bi bi-telephone me-2"/><a href={`tel:${contact.phone.replace(/[^+0-9]/g, '')}`}>{contact.phone}</a></div>}</div>;
 }
 function Publications({ publications, scholar }) {
   return <div className="publications mb-5 pb-5">{publications.length === 0 && <p className="text-muted">Publications will appear here.</p>}{publications.map((item, index) => <div className="mb-4 ps-3 border-start border-4" key={index}><div className="fw-bold">{item.url ? <a href={item.url} target="_blank" rel="noopener" className="text-dark text-decoration-none">{item.title}</a> : item.title}</div>{item.authors && <div className="small text-muted">{item.authors}</div>}<div className="small">{[item.venue, item.year].filter(Boolean).join(', ')}</div>{item.description && <p className="mb-0 mt-1">{item.description}</p>}</div>)}{scholar && <p className="mt-4"><a href={scholar} target="_blank" rel="noopener" className="text-decoration-none"><i className="bi bi-mortarboard me-1"/>View all publications on Google Scholar</a></p>}</div>;
 }
 export default function Portfolio() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const section = pathname.slice(1) || 'about';
   const resource = useResource('/portfolio');
   const latest = useResource('/home/articles');
+  useEffect(() => { if (hash === '#contact' && resource.data) document.getElementById('contact')?.scrollIntoView(); }, [hash, resource.data]);
   const [name, setName] = useState('రాధే శ్యామ్ సాళోపంతుల​ ');
   const [readMore, setReadMore] = useState(false);
   const [copied, setCopied] = useState(false);

@@ -1,115 +1,74 @@
 {
   "artist": {
     "name": "Being Human",
-    "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda",
-    "url": "https://open.spotify.com/artist/4FrzieOimCDXqM5I1ipZda?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
-    "cover": "https://i.scdn.co/image/ab676161000051741aa9089d55e2a257240c802b"
+    "url": "https://li.sten.to/BeingHuman",
+    "cover": "https://files.sten.to/image/beinghuman.843music%40gmail.com/e25c60294e0d5561554f70462101cd8238e24571570ae6821fc28b1be585f5137798cce6c317523d5c7dc5261ad02238310418e6aa3b101be966c5dbb4cdd382.jpg",
+    "links": {
+      "Spotify": "https://open.spotify.com/artist/4FrzieOimCDXqM5I1ipZda",
+      "YouTube": "https://youtube.com/BeingHumanMusic",
+      "Amazon Music": "https://music.amazon.com/artists/B0026FPV38/being-human",
+      "Apple Music": "https://music.apple.com/us/artist/being-human/1524526393",
+      "JioSaavn": "https://www.jiosaavn.com/artist/being-human/Ha1tT52,AIE_"
+    }
   },
-  "platformsUrl": "https://li.sten.to/BeingHuman",
   "songs": [
     {
-      "name": "Boom!!!",
-      "uri": "spotify:track:3RNwQLjycysuDCtRTXGItM",
-      "url": "https://open.spotify.com/track/3RNwQLjycysuDCtRTXGItM?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
-      "creators": [
-        {
-          "name": "Being Human",
-          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
-        }
-      ],
-      "cover": "https://i.scdn.co/image/ab67616d00001e02b7a069ddafe612a088e3bb11"
+      "slug": "imagine-telugu",
+      "name": "Imagine (Telugu)",
+      "url": "https://li.sten.to/Imagine-Telugu",
+      "cover": "https://files.sten.to/image/beinghuman.843music%40gmail.com/dfe54b2490f6e81f40311ae4fc55929c.jpg",
+      "links": {
+        "Spotify": "https://open.spotify.com/track/6o9KIh6lamMYlSDh8iysYP",
+        "YouTube": "https://www.youtube.com/watch?v=WMDgFbEWkNQ",
+        "Amazon Music": "https://music.amazon.com/albums/B08T23JYPD?trackAsin=B08T1CV4VN&do=play",
+        "Apple Music": "https://geo.music.apple.com/in/album/_/1548877711?i=1548877715&mt=1&app=music&ls=1&at=1000lHKX"
+      },
+      "writers": "Radhe Shyam Salopanthula",
+      "lyricsSource": "https://github.com/imradhe/imradhe/blob/master/Lyrics/Imagine-Telugu/index.html"
     },
     {
-      "name": "Let's Party",
-      "uri": "spotify:track:3Ol0wbA5bNXLiuDuk69Xfp",
-      "url": "https://open.spotify.com/track/3Ol0wbA5bNXLiuDuk69Xfp?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
-      "creators": [
-        {
-          "name": "Being Human",
-          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
-        }
-      ],
-      "cover": "https://i.scdn.co/image/ab67616d00001e020e906432c9eb0b845fb20cee"
+      "slug": "imagine-english",
+      "name": "Imagine (English)",
+      "url": "https://li.sten.to/Imagine",
+      "cover": "https://files.sten.to/image/beinghuman.843music%40gmail.com/7de779e2c4bd4746b9f828492a2bed22ee6c8f2e3833b53767988daa277242c9ed6f8c2933a9fc8e7e63a9bd211077210d2d7e0b94574ed3ff5ddbb8863ef401.jpg",
+      "links": {
+        "Spotify": "https://open.spotify.com/track/7AsPa5jtcIoLEYzlO8dmY5",
+        "YouTube": "https://www.youtube.com/watch?v=opnYIcikPLs",
+        "Amazon Music": "https://music.amazon.in/albums/B094NDTS65?marketplaceId=A3K6Y4MI8GDYMT&musicTerritory=IN&trackAsin=B094NCK2FT",
+        "Apple Music": "https://geo.music.apple.com/in/album/imagine-english/1567006144?i=1567006776&itscg=30200&itsct=music_box_link&at=1001l384B&ct=music_redirect&ls=1&app=music",
+        "JioSaavn": "https://www.jiosaavn.com/song/imagine-english/JRsZZE1HdQc"
+      },
+      "writers": "Jon Becker",
+      "lyricsSource": "https://github.com/imradhe/imradhe/blob/master/Lyrics/Imagine-English/index.html"
     },
     {
-      "name": "Emai Poyave",
-      "uri": "spotify:track:4ST3zEf5atrTS9Ra8fAVx0",
-      "url": "https://open.spotify.com/track/4ST3zEf5atrTS9Ra8fAVx0?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
-      "creators": [
-        {
-          "name": "Being Human",
-          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
-        },
-        {
-          "name": "Krishna Chaitanya",
-          "uri": "spotify:artist:5Q2FWPac9MlP469aMiqk8w"
-        }
-      ],
-      "cover": "https://i.scdn.co/image/ab67616d00001e02798cbb294a7015392d2bdf2d"
-    },
-    {
-      "name": "Imagine - English version",
-      "uri": "spotify:track:7AsPa5jtcIoLEYzlO8dmY5",
-      "url": "https://open.spotify.com/track/7AsPa5jtcIoLEYzlO8dmY5?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
-      "creators": [
-        {
-          "name": "Being Human",
-          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
-        }
-      ],
-      "cover": "https://i.scdn.co/image/ab67616d00001e02504b52b8647a9eb0432d102a"
-    },
-    {
-      "name": "Neekai Vechane",
-      "uri": "spotify:track:3b73MZynelQgox5WPYEhle",
-      "url": "https://open.spotify.com/track/3b73MZynelQgox5WPYEhle?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
-      "creators": [
-        {
-          "name": "Being Human",
-          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
-        }
-      ],
-      "cover": "https://i.scdn.co/image/ab67616d00001e021022f953f8ab9282e67d5206"
-    },
-    {
+      "slug": "manadekadasneham",
       "name": "Manade Kada Sneham",
-      "uri": "spotify:track:0BF1OVusAuGKXUximSsTq8",
-      "url": "https://open.spotify.com/track/0BF1OVusAuGKXUximSsTq8?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
-      "creators": [
-        {
-          "name": "Being Human",
-          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
-        }
-      ],
-      "cover": "https://i.scdn.co/image/ab67616d00001e024e0db16a8a5d9cd4d7757c49"
+      "url": "https://li.sten.to/sneham",
+      "cover": "https://files.sten.to/image/beinghuman.843music%40gmail.com/9ce37db3728bfd6b3fc678b19e92ffbe20e9962a012c36abe1bb076bd0dbcad04665a72a7b4b80c61a1b71c0a709b0bddc7715de36ecd3bae1f7269e9be348cb.jpg",
+      "links": {
+        "Spotify": "https://open.spotify.com/track/0BF1OVusAuGKXUximSsTq8",
+        "YouTube": "https://www.youtube.com/watch?v=0-PqQ7iod-A",
+        "Amazon Music": "https://music.amazon.in/albums/B09C7H9N5B",
+        "Apple Music": "https://geo.music.apple.com/album/1580497722?i=1580497724&itscg=30200&itsct=music_box_link&at=1001l384B&ct=music_redirect&ls=1&app=music",
+        "JioSaavn": "https://www.jiosaavn.com/song/manade-kada-sneham-with-k.s-lalith/PF0FVxJ4aHQ"
+      },
+      "writers": "Radhe Shyam Salopanthula",
+      "lyricsSource": "https://github.com/imradhe/imradhe/blob/master/Lyrics/ManadeKadaSneham/index.html"
     },
     {
-      "name": "Only for You",
-      "uri": "spotify:track:2XRwyzX57CDYKrFsBM2wpa",
-      "url": "https://open.spotify.com/track/2XRwyzX57CDYKrFsBM2wpa?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
-      "creators": [
-        {
-          "name": "Being Human",
-          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
-        }
-      ],
-      "cover": "https://i.scdn.co/image/ab67616d00001e023d7b4b147946b475c96c036e"
-    },
-    {
-      "name": "Zara Zara EDM - Remastered",
-      "uri": "spotify:track:6uOcl65nfKZF32lsT6qhnD",
-      "url": "https://open.spotify.com/track/6uOcl65nfKZF32lsT6qhnD?utm_source=openai&utm_medium=chatgpt&go=1&nap_web=1&request_id=5cba431b-0ae2-43ae-9261-61bc0cb8d914",
-      "creators": [
-        {
-          "name": "Being Human",
-          "uri": "spotify:artist:4FrzieOimCDXqM5I1ipZda"
-        },
-        {
-          "name": "Krishna Chaitanya",
-          "uri": "spotify:artist:5Q2FWPac9MlP469aMiqk8w"
-        }
-      ],
-      "cover": "https://i.scdn.co/image/ab67616d00001e024b6b57f5fefcb9bd81072270"
+      "slug": "neekai-vechane",
+      "name": "Neekai Vechane",
+      "url": "https://li.sten.to/NeekaiVechane",
+      "cover": "https://files.sten.to/image/6028aca10d50bd00172887ff/227ebf49d397bb4828add293b705b80254fe5114118c0522e5a2701ae03c622f.jpg",
+      "links": {
+        "Spotify": "https://open.spotify.com/track/72Vx4k7X74zHA9foHVJJRt",
+        "YouTube": "https://www.youtube.com/watch?v=25rwRpzSuyA",
+        "Amazon Music": "https://music.amazon.com.au/tracks/B09VLCNR9K?marketplaceId=A39IBJ37TRP1C6&musicTerritory=AU&ref=dm_sh_V9l0zivB6ycEWo9XIdXQcv2Rz",
+        "Apple Music": "https://geo.music.apple.com/us/album/neekai-vechane/1614439826?i=1614439827&itscg=30200&itsct=music_box_link&at=1001l384B&ct=music_redirect&ls=1&app=music"
+      },
+      "writers": "Radhe Shyam Salopanthula",
+      "lyricsSource": "https://www.musixmatch.com/lyrics/Being-Human-6/Neekai-Vechane"
     }
   ]
 }

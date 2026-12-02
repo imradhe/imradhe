@@ -11,6 +11,7 @@ import { AdminHome, AdminList, AdminEditor } from './pages/Admin';
 import { SpeechToText, SpeechDemo, Call, ArchivedChat, MarkerDemo } from './pages/Experiments';
 import FormDemo from './pages/FormDemo';
 import { AdminEntries, AdminEntryEditor, AdminProfile, AdminPage, AdminDocuments } from './pages/AdminPortfolio';
+import Lyrics from './pages/Music';
 
 const AR = lazy(() => import('./pages/AR'));
 const Chess = lazy(() => import('./pages/Chess'));
@@ -24,6 +25,7 @@ class ErrorBoundary extends React.Component {
 createRoot(document.getElementById('root')).render(<><ErrorBoundary><BrowserRouter><AuthProvider><Suspense fallback={null}><Routes><Route element={<Layout/>}>
   {['/', '/education', '/skills', '/projects', '/experience', '/interests', '/publications'].map(path => <Route key={path} path={path} element={<Portfolio/>}/>)}
   <Route path="blog" element={<BlogIndex/>}/><Route path="blog/:slug" element={<BlogPost/>}/>
+  <Route path="lyrics/:slug" element={<Lyrics/>}/>
   <Route path="scene/:slug" element={<Scene/>}/>
   <Route path="login" element={<AuthForm/>}/><Route path="register" element={<AuthForm register/>}/><Route path="logout" element={<Logout/>}/>
   <Route path="ar" element={<AR/>}/><Route path="ar/test" element={<FormDemo/>}/><Route path="ar/:model" element={<AR/>}/>

@@ -107,7 +107,7 @@ test('blog supports Markdown, drafts, CRUD, safe HTML and search metadata', asyn
   await admin.post('/api/admin/posts').set('x-csrf-token', adminCsrf).send(draft).expect(201);
   await request(app).get('/api/posts/private-post').expect(404);
   await request(app).get('/blog/private-post').expect(404);
-  const publicPost = { slug: 'public-post', title: 'Safe <title>', description: 'A "description"', body: '# Hello\n\n**World**\n\n<script>alert(1)</script>', draft: false, tags: ['speech'] };
+  const publicPost = { slug: 'public-post', title: 'Safe <title>', description: 'A "description"', image: '/assets/img/imradhe.jpg', body: '# Hello\n\n**World**\n\n<script>alert(1)</script>', draft: false, tags: ['speech'] };
   await admin.post('/api/admin/posts').set('x-csrf-token', adminCsrf).send(publicPost).expect(201);
   const post = (await request(app).get('/api/posts/public-post').expect(200)).body;
   assert.match(post.html, /<strong>World<\/strong>/); assert.doesNotMatch(post.html, /script/);
@@ -115,6 +115,10 @@ test('blog supports Markdown, drafts, CRUD, safe HTML and search metadata', asyn
   assert.equal(posts.length, 1); assert.equal(posts[0].body, undefined);
   const page = await request(app).get('/blog/public-post').expect(200);
   assert.match(page.text, /Safe &lt;title&gt;/); assert.match(page.text, /A &quot;description&quot;/);
+  assert.equal(post.image, '/assets/img/imradhe.jpg');
+  assert.match(page.text, /property="og:image" content="http:\/\/localhost:8080\/assets\/img\/imradhe.jpg"/);
+  await admin.put('/api/admin/posts/public-post').set('x-csrf-token', adminCsrf).send({ image: 'javascript:alert(1)' }).expect(400);
+  await admin.put('/api/admin/posts/public-post').set('x-csrf-token', adminCsrf).send({ image: 'https://[' }).expect(400);
   await admin.put('/api/admin/posts/public-post').set('x-csrf-token', adminCsrf).send({ title: 'Updated public post' }).expect(200);
 });
 test('portfolio sections, publications, pages and profile links are validated, sanitized and public', async () => {
@@ -226,4 +230,14 @@ test('portfolio and liveness survive a database outage while data routes report 
   assert.deepEqual(home.externalArticles, externalArticles);
   await request(app).get('/api/stories').expect(503);
   await request(app).get('/api/health').expect(503);
+  for (const slug of ['imagine-telugu', 'imagine-english', 'manadekadasneham', 'neekai-vechane']) {
+    const song = (await request(app).get(`/api/music/${slug}`).expect(200)).body;
+    assert.ok(song.lyrics.length > 100);
+    const page = await request(app).get(`/lyrics/${slug}`).expect(200);
+    assert.match(page.text, /Lyrics by Being Human/);
+  }
+  await request(app).get('/Lyrics/Imagine-English/').expect(301).expect('Location', '/lyrics/imagine-english');
+  await request(app).get('/lyrics/sneham').expect(301).expect('Location', '/lyrics/manadekadasneham');
+  await request(app).get('/api/music/missing').expect(404);
+  await request(app).get('/lyrics/missing').expect(404);
 });

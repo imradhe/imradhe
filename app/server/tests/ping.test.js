@@ -39,6 +39,12 @@ test('feed shares concurrent requests, caches, refreshes, and keeps last good ar
   await feed(); assert.equal(calls, 3);
 });
 
+test('featured images use a medium preview and reject active URLs', () => {
+  const media = { source_url: 'https://pingiiit.org/full.png', media_details: { sizes: { medium_large: { source_url: 'https://pingiiit.org/preview.png' } } } };
+  assert.equal(parsePingPosts([post({ _embedded: { 'wp:featuredmedia': [media] } })])[0].image, 'https://pingiiit.org/preview.png');
+  assert.equal(parsePingPosts([post({ _embedded: { 'wp:featuredmedia': [{ source_url: 'javascript:alert(1)' }] } })])[0].image, undefined);
+});
+
 test('a first-fetch failure or empty feed preserves the bundled snapshot', async () => {
   const fallback = [{ title: 'Verified article' }];
   const offline = createPingFeed({ fallback, fetchImpl: async () => ({ ok: false }) });

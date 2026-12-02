@@ -22,6 +22,7 @@ export const Scene = mongoose.model('Scene', new Schema({
 }, dates));
 export const Post = mongoose.model('Post', new Schema({
   slug, title: text(), description: { type: String, maxlength: 10000, default: '' },
+  image: { type: String, maxlength: 2000, default: '' },
   date: { type: Date, default: Date.now }, tags: [{ type: String, maxlength: 100 }],
   draft: { type: Boolean, default: false }, highlight: { type: Boolean, default: false }, body: text(1000000)
 }, dates));

@@ -16,7 +16,7 @@ export function parsePost(slug, source) {
   }
   const date = new Date(meta.date || '1970-01-01');
   return { slug, title: meta.title || slug.replaceAll('-', ' '), date: Number.isNaN(date.getTime()) ? new Date(0) : date,
-    description: meta.description || '', tags: (meta.tags || '').split(',').map(s => s.trim()).filter(Boolean),
+    description: meta.description || '', image: meta.image || '', tags: (meta.tags || '').split(',').map(s => s.trim()).filter(Boolean),
     draft: ['1', 'true', 'yes'].includes((meta.draft || '').toLowerCase()), body: match ? raw.slice(match[0].length) : raw };
 }
 export async function seedContent() {

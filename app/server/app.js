@@ -11,8 +11,9 @@ import { config } from './config.js';
 import { Story, Scene, Post, User, Log, Flag, Entry, Page, Profile, Document, genres } from './models.js';
 import { schemas, validateEntry, validateProfile, cleanPageText, pageKeys, pageText, publicPortfolio, defaultContact } from './portfolio.js';
 import { hashPassword, verifyPassword, startSession, requireUser, requireAdmin, requireCsrf, publicUser, endSession } from './auth.js';
-import { cleanHtml, postJson, legacyRoutes, staticPages, validSlug } from './content.js';
+import { cleanHtml, postJson, legacyRoutes, staticPages, validSlug, previewImageUrl } from './content.js';
 import { latestPingArticles, pingAuthorUrl } from './ping.js';
+import { music, songLyrics, lyricsPath } from './music.js';
 
 const pick = (body, fields) => Object.fromEntries(fields.filter(k => body[k] !== undefined).map(k => [k, body[k]]));
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -52,6 +53,10 @@ export function createApp({ settings = config, dbRequired = true, getExternalArt
     next();
   });
   app.get('/api/portfolio', async (_req, res) => res.json(await publicPortfolio(databaseReady)));
+  app.get('/api/music/:slug', (req, res) => {
+    const song = songLyrics(req.params.slug);
+    return song ? res.json(song) : res.status(404).json({ message: 'Song not found.' });
+  });
   // External writing stays visible even when MongoDB is temporarily unavailable.
   app.get('/api/home/articles', async (_req, res) => {
     const [article, externalArticles] = await Promise.all([
@@ -134,7 +139,7 @@ export function createApp({ settings = config, dbRequired = true, getExternalArt
   for (const [name, Model, id, fields] of [
     ['stories', Story, 'storyID', ['storyID', 'title', 'author', 'genre', 'cover', 'description', 'tags']],
     ['scenes', Scene, 'sceneID', ['title', 'storyID', 'actNumber', 'chapterNumber', 'sceneNumber', 'content']],
-    ['posts', Post, 'slug', ['slug', 'title', 'description', 'date', 'tags', 'draft', 'highlight', 'body']]
+    ['posts', Post, 'slug', ['slug', 'title', 'description', 'image', 'date', 'tags', 'draft', 'highlight', 'body']]
   ]) {
     app.get(`/api/admin/${name}`, ...admin, async (_req, res) => res.json(await Model.find().sort({ createdDate: -1 }).lean()));
     app.get(`/api/admin/${name}/:slug`, ...admin, async (req, res) => {
@@ -151,6 +156,7 @@ export function createApp({ settings = config, dbRequired = true, getExternalArt
         res.status(400).json({ message: 'Tags must be an array of up to 50 strings.' }); return;
       }
       if (data.cover !== undefined && !safeUrl(data.cover)) { res.status(400).json({ message: 'Cover must be an HTTP(S) URL or a local asset path.' }); return; }
+      if (data.image !== undefined && (typeof data.image !== 'string' || data.image && !previewImageUrl(data.image))) { res.status(400).json({ message: 'Preview image must be an HTTP(S) URL or a local /asset path.' }); return; }
       if (name === 'scenes') {
         if (!update || ['storyID', 'actNumber', 'chapterNumber', 'sceneNumber'].some(k => k in data)) {
           if (!validSlug(data.storyID) || !await Story.exists({ storyID: data.storyID })) { res.status(400).json({ message: 'Choose an existing story.' }); return; }
@@ -279,6 +285,8 @@ export function createApp({ settings = config, dbRequired = true, getExternalArt
   app.use('/api', (_req, res) => res.status(404).json({ message: 'API route not found.' }));
   app.get(['/aibro', '/adcast'], (req, res) => { const name = req.path.slice(1); res.redirect(302, `https://${name}.imradhe.com/${name}`); });
   app.use((req, res, next) => {
+    const canonicalLyrics = lyricsPath(req.path);
+    if (canonicalLyrics && req.path !== canonicalLyrics) return res.redirect(301, canonicalLyrics);
     if (req.path.length > 1 && req.path.endsWith('/')) return res.redirect(302, req.path.replace(/\/+$/, '') + req.url.slice(req.path.length));
     next();
   });
@@ -298,7 +306,7 @@ export function createApp({ settings = config, dbRequired = true, getExternalArt
     res.status(404).type('text').send('Not found');
   });
   app.get('/sitemap.xml', async (_req, res) => {
-    let pages = ['/', '/education', '/skills', '/projects', '/experience', '/interests', '/publications', '/blog', '/stories'];
+    let pages = ['/', '/education', '/skills', '/projects', '/experience', '/interests', '/publications', '/blog', '/stories', ...music.songs.map(song => `/lyrics/${song.slug}`)];
     if (databaseReady()) {
       pages = [...pages, ...(await Post.find(published).select('slug').lean()).map(p => `/blog/${p.slug}`), ...(await Scene.find().select('sceneID').lean()).map(s => `/scene/${s.sceneID}`)];
     }
@@ -309,14 +317,20 @@ export function createApp({ settings = config, dbRequired = true, getExternalArt
   app.get('/{*path}', async (req, res) => {
     let title = 'Radhe Shyam Salopanthula';
     let description = 'PhD researcher in Computational Linguistics at IIIT Hyderabad. Speech, language technology, and research-driven products.';
+    let image = '';
     let found = staticPages.includes(req.path) || adminPage.test(req.path) || req.path === '/publications';
+    if (req.path.startsWith('/lyrics/')) {
+      const song = songLyrics(req.path.slice('/lyrics/'.length));
+      found = !!song;
+      if (song) { title = `${song.name} Lyrics by Being Human`; description = `Lyrics for ${song.name} by Being Human. Writer(s): ${song.writers}.`; image = song.cover; }
+    }
     const match = req.path.match(/^\/(blog|scene)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/);
     if (match) {
       if (!databaseReady()) return res.status(503).type('text').send('Database unavailable. Please try again shortly.');
       const [Model, field] = match[1] === 'blog' ? [Post, 'slug'] : match[1] === 'scene' ? [Scene, 'sceneID'] : [Story, 'storyID'];
       const item = await Model.findOne({ [field]: match[2], ...(match[1] === 'blog' ? published : {}) }).lean();
       found = !!item;
-      if (item) { title = `${item.title} · Radhe Shyam`; description = item.description || item.title; }
+      if (item) { title = `${item.title} · Radhe Shyam`; description = item.description || item.title; image = match[1] === 'blog' ? postJson(item, false).image : ''; }
     }
     if (!found) title = 'Page not found · Radhe Shyam';
     let html;
@@ -324,7 +338,7 @@ export function createApp({ settings = config, dbRequired = true, getExternalArt
     catch { return res.status(503).type('text').send('Client build missing. Run npm run build, or use http://localhost:5173 during development.'); }
     html = html.replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)
       .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escape(description)}"/>`)
-      .replace('</head>', `<link rel="canonical" href="${escape(new URL(req.path, settings.appUrl).href)}"/><meta property="og:title" content="${escape(title)}"/><meta property="og:description" content="${escape(description)}"/>${found ? '' : '<meta name="robots" content="noindex"/>'}</head>`);
+      .replace('</head>', `<link rel="canonical" href="${escape(new URL(req.path, settings.appUrl).href)}"/><meta property="og:title" content="${escape(title)}"/><meta property="og:description" content="${escape(description)}"/>${image ? `<meta property="og:image" content="${escape(new URL(image, settings.appUrl).href)}"/><meta name="twitter:card" content="summary_large_image"/>` : ''}${found ? '' : '<meta name="robots" content="noindex"/>'}</head>`);
     res.status(found ? 200 : 404).type('html').send(html);
   });
   app.use((err, _req, res, _next) => {

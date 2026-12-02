@@ -5,7 +5,7 @@ import { Parser } from 'htmlparser2';
 export const pingAuthorUrl = 'https://pingiiit.org/author/radhe/';
 // Verified from Ping!'s public /wp-json/wp/v2/users?slug=radhe author record.
 const authorId = 179;
-const feedUrl = `https://pingiiit.org/wp-json/wp/v2/posts?author=${authorId}&per_page=3&orderby=date&order=desc&_fields=author,date_gmt,link,title,excerpt,status`;
+const feedUrl = `https://pingiiit.org/wp-json/wp/v2/posts?author=${authorId}&per_page=3&orderby=date&order=desc&_embed=wp:featuredmedia&_fields=author,date_gmt,link,title,excerpt,status,_links,_embedded`;
 const snapshot = JSON.parse(await readFile(new URL('../data/ping-articles.json', import.meta.url), 'utf8'));
 
 function plainText(html) {
@@ -25,7 +25,11 @@ export function parsePingPosts(posts) {
     const title = plainText(post.title?.rendered);
     if (!title || !Number.isFinite(date.getTime())) return [];
     const words = plainText(post.excerpt?.rendered).split(' ');
-    return [{ title, date: date.toISOString(), description: words.slice(0, 24).join(' ') + (words.length > 24 ? '…' : ''), url: url.href, source: 'Ping! IIIT Hyderabad' }];
+    const media = post._embedded?.['wp:featuredmedia']?.[0];
+    const candidate = media?.media_details?.sizes?.medium_large?.source_url || media?.source_url;
+    let image;
+    try { const parsed = new URL(candidate); if (parsed.protocol === 'https:' && !parsed.username && !parsed.password) image = parsed.href; } catch { /* No public featured image. */ }
+    return [{ title, date: date.toISOString(), description: words.slice(0, 24).join(' ') + (words.length > 24 ? '…' : ''), url: url.href, source: 'Ping! IIIT Hyderabad', ...(image ? { image } : {}) }];
   }).sort((a, b) => b.date.localeCompare(a.date)).filter((article, index, all) => all.findIndex(other => other.url === article.url) === index).slice(0, 3);
 }
 

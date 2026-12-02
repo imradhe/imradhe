@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { cleanHtml, markdown, validSlug, portfolio } from '../content.js';
+import { cleanHtml, markdown, validSlug, portfolio, postJson } from '../content.js';
 import { hashPassword, verifyPassword } from '../auth.js';
 import { parsePost } from '../scripts/seed.js';
 
@@ -22,6 +22,12 @@ test('HTML sanitization retains reading content but removes active markup', () =
 test('slug validation rejects path traversal and hidden drafts', () => {
   for (const s of ['short-stories', 'hello-123']) assert.equal(validSlug(s), true);
   for (const s of ['_example', '../config', 'hello--world', 'hello/', { $ne: null }]) assert.equal(validSlug(s), false);
+});
+test('article preview uses the selected image or the first safe Markdown image', () => {
+  const post = { title: 'An article', body: '![Cover](/assets/cover.png)\n\nText', image: '' };
+  assert.equal(postJson(post, false).image, '/assets/cover.png');
+  assert.equal(postJson({ ...post, image: 'https://example.org/selected.jpg' }, false).image, 'https://example.org/selected.jpg');
+  assert.equal(postJson({ ...post, body: '<img src="javascript:alert(1)">' }, false).image, '');
 });
 test('Markdown import retains content, metadata, dates, and draft state', () => {
   const post = parsePost('sample-post', '\uFEFF---\r\ntitle: "Sample post"\r\ndate: 2026-11-23\r\ntags: speech, nlp\r\ndraft: yes\r\n---\r\n# Body\r\n');
