@@ -59,7 +59,7 @@ body.lyrics-page { min-height: 100vh; }
         user-select:none !important;
         font-family: 'Quicksand' !important;
       }            
-      main .title{
+      .lyrics-page .lyrics-song-heading{
         margin: 10% 0 10% 0;
         user-select:none !important;
       }
