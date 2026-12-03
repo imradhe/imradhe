@@ -43,8 +43,10 @@ body {
 .spotify-player { display: block; border: 0; border-radius: 12px; width: 100%; }
 .music-song .platform-button { font-size: .75rem; }
 @media (max-width: 575.98px) {
-  .music-section { margin-left: -48px; margin-right: -48px; }
-}
-@media (max-width: 359.98px) {
-  .music-playlist { padding: 0 !important; }
+  .music-section { margin: 2rem 0 1.5rem !important; padding: 0; }
+  .music-playlist { margin: 0; padding: 0 !important; }
+  .music-playlist > p, .music-playlist > [aria-label="Songs"] { margin-inline: 12px; }
+  .music-song > .d-flex { flex-wrap: wrap; }
+  .music-song > .d-flex > button { flex: 1 0 130px; font-size: .875rem; }
+  .music-song > .d-flex > .btn-dark { margin-left: auto; }
 }

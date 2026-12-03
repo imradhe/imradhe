@@ -19,7 +19,7 @@ The original stylesheet and library versions are retained: Bootstrap 5.1.3 and N
 | `/scene/{slug}` | Original author row, social/share icons, listen/pause/resume links, floating theme button, sticky title, chapter heading and article layout |
 | `/login`, `/register` | Original logo, narrow form, placeholders, phone field, validation text, password visibility toggle and button labels |
 | `/logout` | Original immediate return to the login page; the actual session mutation is POST with CSRF protection |
-| `/admin` | Original Admin Panel header/sidebar and clock |
+| `/admin` | Original Admin Panel header/sidebar, clock, and dashboard shortcuts to writing, portfolio, profile and document editors |
 | `/admin/stories`, `/admin/scenes` | Original table columns, DataTables search/page-size/sorting/pagination, icon actions and delete modal |
 | `/admin/{stories,scenes}/new`, `/edit/{slug}` | Original Bootstrap grid, fields, Back/Add/Update controls and scene rich-text editor |
 | `/ar`, `/AR` | Original black carousel with Ironman, Tom & Jerry and Hulk, original carousel navigation/dots |

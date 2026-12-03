@@ -11,6 +11,11 @@ import storyNew from '../original/admin-stories-new.html?raw';
 import storyEdit from '../original/admin-stories-edit.html?raw';
 import sceneNew from '../original/admin-scenes-new.html?raw';
 import sceneEdit from '../original/admin-scenes-edit.html?raw';
+const homeGroups = [
+  { title: 'Writing', icon: 'bi-journal-text', links: [['Blog posts', '/admin/posts'], ['Stories', '/admin/stories'], ['Scenes', '/admin/scenes']] },
+  { title: 'Portfolio', icon: 'bi-briefcase', links: [['Projects', '/admin/entries/project'], ['Publications', '/admin/entries/publication'], ['Education', '/admin/entries/education'], ['Experience', '/admin/entries/experience']] },
+  { title: 'Profile and documents', icon: 'bi-person-circle', links: [['About page', '/admin/pages/about'], ['Skills page', '/admin/pages/skills'], ['Interests page', '/admin/pages/interests'], ['Profile links', '/admin/profile'], ['CV and Resume', '/admin/documents']] }
+];
 export function AdminLayout({ children, css = '' }) {
   const { pathname } = useLocation();
   // Client-side navigation keeps the mobile sidebar open (Bootstrap toggles it with JS), so close it on every route change.
@@ -27,7 +32,11 @@ export function AdminLayout({ children, css = '' }) {
 export function AdminHome() {
   const [time, setTime] = useState(() => new Date());
   useEffect(() => { const timer = setInterval(() => setTime(new Date()), 1000); return () => clearInterval(timer); }, []);
-  return <AdminLayout css=".apexcharts-toolbar{display:none!important}"><main className="col-md-9 ms-sm-auto col-lg-10 px-md-4"><h1 className="text-center mt-5"><i className="bi bi-clock"/>{' '}<span id="time">{String(time.getHours() % 12 || 12).padStart(2, '0')}:{String(time.getMinutes()).padStart(2, '0')} {time.getHours() >= 12 ? 'PM' : 'AM'}</span></h1></main></AdminLayout>;
+  return <AdminLayout><main className="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+    <div className="d-flex justify-content-between align-items-start flex-wrap gap-3 pb-3 mb-4 border-bottom"><div><h1 className="h2">Dashboard</h1><p className="text-muted mb-0">Manage your writing, portfolio and profile.</p></div><div className="text-muted small"><i className="bi bi-clock me-1" aria-hidden="true"/><span id="time">{String(time.getHours() % 12 || 12).padStart(2, '0')}:{String(time.getMinutes()).padStart(2, '0')} {time.getHours() >= 12 ? 'PM' : 'AM'}</span></div></div>
+    <div className="d-flex flex-wrap gap-2 mb-4"><Link to="/admin/posts/new" className="btn btn-dark"><i className="bi bi-plus-circle me-2" aria-hidden="true"/>New blog post</Link><Link to="/" className="btn btn-outline-dark" target="_blank" rel="noopener noreferrer"><i className="bi bi-box-arrow-up-right me-2" aria-hidden="true"/>View website</Link></div>
+    <div className="row g-3">{homeGroups.map(group => <section key={group.title} className="col-12 col-xl-4"><div className="card h-100 shadow-sm"><div className="card-body"><h2 className="h5 mb-3"><i className={`bi ${group.icon} me-2`} aria-hidden="true"/>{group.title}</h2><div className="list-group list-group-flush">{group.links.map(([label, path]) => <Link key={path} to={path} className="list-group-item list-group-item-action px-0">{label}</Link>)}</div></div></div></section>)}</div>
+  </main></AdminLayout>;
 }
 const identifier = type => type === 'stories' ? 'storyID' : type === 'scenes' ? 'sceneID' : 'slug';
 function DeleteModal({ item, type, onDelete }) {
